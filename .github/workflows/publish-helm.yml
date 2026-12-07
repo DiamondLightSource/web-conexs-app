@@ -13,12 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
 
       - name: Install helm
-        uses: Azure/setup-helm@v3
+        uses: Azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e
         with:
           version: ${{ env.HELM_VERSION_TO_INSTALL }}
 
@@ -54,7 +54,7 @@ jobs:
           done
 
       - name: Upload helm chart values schemas
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: helm-chart-schemas
           path: schemas/*
