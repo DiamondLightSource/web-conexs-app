@@ -3,16 +3,17 @@ from typing import List
 
 from sqlmodel import Session
 
-from web_conexs_api.models.models import (
-    ChemicalSite,
-    ChemicalStructure,
-    MolecularStructureInput,
-    OrcaSimulation,
-    OrcaSimulationInput,
-    Person,
+from web_conexs_api.models.orca import OrcaSimulation, OrcaSimulationInput
+from web_conexs_api.models.persons import Person
+from web_conexs_api.models.simulations import (
     Simulation,
     SimulationStatus,
     SimulationType,
+)
+from web_conexs_api.models.structures import (
+    ChemicalSite,
+    ChemicalStructure,
+    MolecularStructureInput,
     SiteBase,
 )
 

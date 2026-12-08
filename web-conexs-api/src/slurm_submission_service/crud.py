@@ -11,15 +11,11 @@ from web_conexs_api.jobfilebuilders import (
     build_qe_inputfile,
     fdmnes_molecule_to_crystal,
 )
-from web_conexs_api.models.models import (
-    ChemicalStructure,
-    Cluster,
-    FdmnesSimulation,
-    OrcaSimulation,
-    QESimulation,
-    Simulation,
-    SimulationStatus,
-)
+from web_conexs_api.models.fdmnes import FdmnesSimulation
+from web_conexs_api.models.orca import OrcaSimulation
+from web_conexs_api.models.qe import QESimulation
+from web_conexs_api.models.simulations import Cluster, Simulation, SimulationStatus
+from web_conexs_api.models.structures import ChemicalStructure
 
 logger = logging.getLogger(__name__)
 

@@ -3,7 +3,7 @@ from pathlib import Path
 
 from sqlmodel import select
 
-from web_conexs_api.models.models import (
+from web_conexs_api.models.simulations import (
     Simulation,
     SimulationStatus,
 )

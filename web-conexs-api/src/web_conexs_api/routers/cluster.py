@@ -2,9 +2,9 @@ from fastapi import APIRouter, Depends
 from sqlmodel import Session
 
 from ..auth import get_current_user
-from ..crud import get_cluster
+from ..crud.simulations import get_cluster
 from ..database import get_session
-from ..models.models import Cluster
+from ..models.simulations import Cluster
 
 router = APIRouter()
 

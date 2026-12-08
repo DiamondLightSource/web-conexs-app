@@ -4,14 +4,14 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlmodel import Session
 
 from ..auth import get_current_user
-from ..crud import (
+from ..crud.structures import (
     get_structure,
     get_structures,
     upload_structure,
 )
 from ..database import get_session
 from ..jobfilebuilders import cif_string_to_crystal, cif_string_to_molecule
-from ..models.models import (
+from ..models.structures import (
     CrystalStructure,
     CrystalStructureInput,
     MolecularStructure,
