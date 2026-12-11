@@ -3,7 +3,6 @@ import shutil
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import List
 
 from fastapi import HTTPException
 from fastapi_pagination.cursor import CursorPage
@@ -15,14 +14,6 @@ from ..models.simulations import Cluster, Simulation, SimulationStatus
 from .utils import create_results_zip
 
 STORAGE_DIR = os.environ.get("CONEXS_STORAGE_DIR")
-
-
-def get_simulations(session, user_id) -> List[Simulation]:
-    statement = select(Simulation).join(Person).where(Person.identifier == user_id)
-
-    results = session.exec(statement)
-
-    return results.all()
 
 
 def get_simulations_page(session, user_id) -> CursorPage[Simulation]:

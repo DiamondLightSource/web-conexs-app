@@ -14,6 +14,11 @@ from .simulations import get_working_directory
 from .structures import get_molecular_structure
 from .utils import create_simulation_model
 
+RESULT = "/orca_result.txt"
+CUBE = "/cube.json"
+ORBITALS = "/orbitals.json"
+XYZ = "/job.xyz"
+
 
 def get_orca_simulation(session, id, user_id) -> OrcaSimulation:
     statement = (
@@ -70,7 +75,7 @@ def get_orca_output(session, id, user_id):
     if wd is None:
         raise HTTPException(status_code=404, detail="Item not found")
 
-    result_file = wd + "/orca_result.txt"
+    result_file = wd + RESULT
 
     with open(result_file) as fh:
         file = fh.read()
@@ -86,7 +91,7 @@ def get_orca_cube_info(session, id, user_id):
     if wd is None:
         raise HTTPException(status_code=404, detail="Item not found")
 
-    result_file = wd + "/cube.json"
+    result_file = wd + CUBE
 
     if not os.path.isfile(result_file):
         raise HTTPException(status_code=404, detail="Item not found")
@@ -105,7 +110,7 @@ def get_orca_population_info(session, id, user_id):
     if wd is None:
         raise HTTPException(status_code=404, detail="Item not found")
 
-    result_file = wd + "/orbitals.json"
+    result_file = wd + ORBITALS
 
     if not os.path.isfile(result_file):
         raise HTTPException(status_code=404, detail="Item not found")
@@ -143,7 +148,7 @@ def get_orca_xyz(session, id, user_id):
     if wd is None:
         raise HTTPException(status_code=404, detail="Item not found")
 
-    result_file = wd + "/job.xyz"
+    result_file = wd + XYZ
 
     with open(result_file) as fh:
         file = fh.read()

@@ -13,6 +13,9 @@ from .simulations import get_working_directory
 from .structures import get_crystal_structure
 from .utils import create_simulation_model
 
+RESULT = "/result.pwo"
+XANES = "/xanes.dat"
+
 
 def submit_qe_simulation(
     qe_input: QESimulationSubmission, session: Session, user_id: str
@@ -64,7 +67,7 @@ def get_qe_output(session, id, user_id):
     if wd is None:
         raise HTTPException(status_code=404, detail="Item not found")
 
-    result_file = wd + "/result.pwo"
+    result_file = wd + RESULT
 
     with open(result_file) as fh:
         file = fh.read()
@@ -80,7 +83,7 @@ def get_qe_xas(session, id, user_id):
     if wd is None:
         raise HTTPException(status_code=404, detail="Item not found")
 
-    result_file = wd + "/xanes.dat"
+    result_file = wd + XANES
 
     if not os.path.isfile(result_file):
         raise HTTPException(status_code=404, detail="Item not found")

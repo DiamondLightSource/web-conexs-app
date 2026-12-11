@@ -15,7 +15,7 @@ CONEXS_MEMORY = int(os.environ.get("CONEXS_MEMORY", "49152"))
 def create_simulation_model(person_id, type_id, chemical_structure_id):
     smodel = {
         "person_id": person_id,
-        "simulation_type_id": 2,
+        "simulation_type_id": type_id,
         "request_date": datetime.datetime.now(datetime.timezone.utc),
         "chemical_structure_id": chemical_structure_id,
         "n_cores": CONEXS_N_CORES,

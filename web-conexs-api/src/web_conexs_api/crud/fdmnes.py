@@ -13,6 +13,10 @@ from .simulations import get_working_directory
 from .structures import get_structure
 from .utils import create_simulation_model
 
+RESULT = "/result_conv.txt"
+AXIS = "energy"
+XAS = "xas"
+
 
 def submit_fdmnes_simulation(
     fdmnes_input: FDMNESSimulationSubmission, session: Session, user_id: str
@@ -56,6 +60,7 @@ def get_fdmnes_jobfile(session, id, user_id):
         session, fdmnes_simulation.simulation.chemical_structure_id, user_id
     )
 
+    # FDMNES supports both crystals and molecules so check structure type here
     if structure.lattice is not None:
         crystalIsMolecule = False
     else:
@@ -73,7 +78,7 @@ def get_fdmnes_output(session, id, user_id):
     if wd is None:
         raise HTTPException(status_code=404, detail="Item not found")
 
-    result_file = wd + "/fdmnes_result.txt"
+    result_file = wd + RESULT
 
     with open(result_file) as fh:
         file = fh.read()
@@ -89,13 +94,13 @@ def get_fdmnes_xas(session, id, user_id):
     if wd is None:
         raise HTTPException(status_code=404, detail="Item not found")
 
-    result_file = wd + "/result_conv.txt"
+    result_file = wd + RESULT
 
     if not os.path.isfile(result_file):
         raise HTTPException(status_code=404, detail="Item not found")
 
     out = np.loadtxt(result_file, skiprows=1)
 
-    output = {"energy": out[:, 0].tolist(), "xas": out[:, 1].tolist()}
+    output = {AXIS: out[:, 0].tolist(), XAS: out[:, 1].tolist()}
 
     return output
