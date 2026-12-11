@@ -4,14 +4,14 @@ from fastapi_pagination.cursor import CursorPage
 from sqlmodel import Session
 
 from ..auth import get_current_user
-from ..crud import (
+from ..crud.simulations import (
     get_simulation,
     get_simulation_zipped,
     get_simulations_page,
     request_cancel_simulation,
 )
 from ..database import get_session
-from ..models.models import SimulationResponse
+from ..models.simulations import SimulationResponse
 
 router = APIRouter()
 

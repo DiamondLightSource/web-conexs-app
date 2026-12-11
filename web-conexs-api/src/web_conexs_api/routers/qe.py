@@ -3,7 +3,7 @@ from fastapi.responses import PlainTextResponse
 from sqlmodel import Session
 
 from ..auth import get_current_user
-from ..crud import (
+from ..crud.qe import (
     get_qe_jobfile,
     get_qe_output,
     get_qe_simulation,
@@ -11,7 +11,7 @@ from ..crud import (
     submit_qe_simulation,
 )
 from ..database import get_session
-from ..models.models import (
+from ..models.qe import (
     QESimulation,
     QESimulationResponse,
     QESimulationSubmission,

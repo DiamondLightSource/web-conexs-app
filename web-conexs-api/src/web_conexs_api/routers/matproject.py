@@ -4,9 +4,9 @@ import os
 from fastapi import APIRouter, Depends, HTTPException
 from pymatgen.ext.matproj import MPRester
 
-from web_conexs_api.auth import get_current_user
-from web_conexs_api.jobfilebuilders import pymatstruct_to_crystal
-from web_conexs_api.models.models import CrystalStructureInput
+from ..auth import get_current_user
+from ..jobfilebuilders import pymatstruct_to_crystal
+from ..models.structures import CrystalStructureInput
 
 logger = logging.getLogger(__name__)
 

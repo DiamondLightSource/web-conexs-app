@@ -4,7 +4,7 @@ import uuid
 from pathlib import Path
 
 from web_conexs_api.jobfilebuilders import build_qe_xspectra_inputs
-from web_conexs_api.models.models import Simulation
+from web_conexs_api.models.simulations import Simulation
 
 from .crud import get_qe_jobfile
 from .filetransfer import copy_multiple_files, transfer_inputs

@@ -4,20 +4,15 @@ from web_conexs_api.jobfilebuilders import (
     build_qe_inputfile,
     fdmnes_molecule_to_crystal,
 )
-from web_conexs_api.models.models import (
+from web_conexs_api.models.fdmnes import Edge, FdmnesSimulation
+from web_conexs_api.models.orca import OrcaCalculation, OrcaSimulation, OrcaSolvent
+from web_conexs_api.models.qe import ConductivityType, QEEdge, QESimulation
+from web_conexs_api.models.simulations import Simulation
+from web_conexs_api.models.structures import (
     ChemicalSite,
     ChemicalStructure,
-    ConductivityType,
-    Edge,
-    FdmnesSimulation,
     Lattice,
     MolecularStructure,
-    OrcaCalculation,
-    OrcaSimulation,
-    OrcaSolvent,
-    QEEdge,
-    QESimulation,
-    Simulation,
 )
 
 

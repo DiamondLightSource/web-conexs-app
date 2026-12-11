@@ -1,9 +1,29 @@
+import datetime
 import fnmatch
 import os
 import zipfile
 from io import BytesIO
 
+from ..models.simulations import Simulation
+
 smtp_files = "*.out, *.txt, job*, orca_result*, *_conv.txt, xanes.*, result.*"
+
+CONEXS_N_CORES = int(os.environ.get("CONEXS_N_CORES", "16"))
+CONEXS_MEMORY = int(os.environ.get("CONEXS_MEMORY", "49152"))
+
+
+def create_simulation_model(person_id, type_id, chemical_structure_id):
+    smodel = {
+        "person_id": person_id,
+        "simulation_type_id": type_id,
+        "request_date": datetime.datetime.now(datetime.timezone.utc),
+        "chemical_structure_id": chemical_structure_id,
+        "n_cores": CONEXS_N_CORES,
+        "memory": CONEXS_MEMORY,
+    }
+
+    simulation = Simulation.model_validate(smodel)
+    return simulation
 
 
 def create_results_zip(working_directory: str, simulation_type_id: int) -> BytesIO:

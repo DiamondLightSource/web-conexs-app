@@ -3,7 +3,7 @@ from fastapi.responses import PlainTextResponse
 from sqlmodel import Session
 
 from ..auth import get_current_user
-from ..crud import (
+from ..crud.fdmnes import (
     get_fdmnes_jobfile,
     get_fdmnes_output,
     get_fdmnes_simulation,
@@ -11,7 +11,7 @@ from ..crud import (
     submit_fdmnes_simulation,
 )
 from ..database import get_session
-from ..models.models import (
+from ..models.fdmnes import (
     FdmnesSimulation,
     FdmnesSimulationResponse,
     FDMNESSimulationSubmission,
