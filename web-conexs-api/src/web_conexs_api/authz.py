@@ -5,7 +5,6 @@ import requests
 
 opa_url = os.environ.get("OPA_URL")
 
-
 logger = logging.getLogger(__name__)
 
 

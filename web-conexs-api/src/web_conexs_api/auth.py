@@ -1,5 +1,7 @@
+import logging
 import os
 
+import jwt
 import requests
 from fastapi import (
     Depends,
@@ -10,11 +12,13 @@ from fastapi.security.http import HTTPAuthorizationCredentials, HTTPBearer
 
 from .authz import authz_check_opa
 
+logger = logging.getLogger(__name__)
+
 # False so we dont get a 403 when it should be a 401
 get_bearer_token = HTTPBearer(auto_error=False)
 
-oidc_user_info_endpoint = os.environ.get("OIDC_USER_INFO_ENDPOINT")
-oidc_id_key = os.environ.get("OIDC_ID_KEY", "id")
+oidc_well_known_endpoint = os.environ.get("OIDC_WELL_KNOWN_ENDPOINT")
+oidc_id_key = os.environ.get("OIDC_ID_KEY", "fedid")
 authz_key = os.environ.get("AUTHZ_CHECK")
 
 AUTH_OPA = "OPA"
@@ -29,6 +33,24 @@ if env_value and env_value == "development":
     dev = True
 
 
+def get_oidc_config(well_known):
+    resp = requests.get(well_known)
+    config = resp.json()
+
+    client = jwt.PyJWKClient(config["jwks_uri"])
+    algs = config["id_token_signing_alg_values_supported"]
+    issuer = config["issuer"]
+
+    return client, algs, issuer
+
+
+if env_value and env_value == "development":
+    print("RUNNING IN DEV MODE")
+    dev = True
+else:
+    client, algs, issuer = get_oidc_config(oidc_well_known_endpoint)
+
+
 async def get_current_user(
     auth: HTTPAuthorizationCredentials = Depends(get_bearer_token),
 ):
@@ -41,24 +63,25 @@ async def get_current_user(
     if dev:
         return auth.credentials
 
-    if oidc_user_info_endpoint is None:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="User info endpoint error",
+    try:
+        signing_key = client.get_signing_key_from_jwt(auth.credentials)
+        decoded_token = jwt.decode(
+            auth.credentials,
+            signing_key.key,
+            algorithms=algs,
+            verify=True,
+            issuer=issuer,
+            options={"verify_aud": False},
         )
 
-    response = requests.get(
-        url=oidc_user_info_endpoint,
-        headers={"Authorization": f"Bearer {auth.credentials}"},
-    )
+        id = decoded_token[oidc_id_key]
 
-    if response.status_code == 401:
+    except Exception as e:
+        logging.exception(e)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid user token",
         )
-
-    id = response.json()[oidc_id_key]
 
     if authz_key == AUTH_OPA:
         if authz_check_opa(auth.credentials):

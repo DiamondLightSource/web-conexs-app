@@ -21,7 +21,7 @@ dependencies = [
     "numpy",
     "requests",
     "pymatgen <= 2025.10.7",
-    "python-ldap",
+    "pyjwt>=2.15.1",
 ] # Add project dependencies here, e.g. ["click", "numpy"]
 
 license.file = "LICENSE"

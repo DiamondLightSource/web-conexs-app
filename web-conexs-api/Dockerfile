@@ -5,7 +5,6 @@ FROM astral/uv:python3.11-trixie AS developer
 # Add any system dependencies for the developer/build environment here
 RUN apt-get update && apt-get install -y --no-install-recommends \
     graphviz git\
-    libldap2-dev libsasl2-dev slapd ldap-utils \
     && rm -rf /var/lib/apt/lists/*
 
 
