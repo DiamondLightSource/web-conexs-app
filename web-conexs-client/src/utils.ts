@@ -58,7 +58,7 @@ export function cleanOrcaXYZ(xyz: string) {
 
 export function crystalInputToCIF(input: CrystalInput) {
   let cif = "data_1\n\n";
-  cif = cif + "_symmetry_space_group_name_H-M   P-1\n";
+  cif = cif + "_symmetry_space_group_name_H-M   'P 1'\n";
   cif = cif + "_cell_angle_alpha" + " " + input.lattice.alpha + "\n";
   cif = cif + "_cell_angle_beta" + " " + input.lattice.beta + "\n";
   cif = cif + "_cell_angle_gamma" + " " + input.lattice.gamma + "\n";
