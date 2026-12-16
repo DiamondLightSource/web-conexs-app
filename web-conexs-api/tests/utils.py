@@ -3,7 +3,12 @@ from typing import List
 
 from sqlmodel import Session
 
-from web_conexs_api.models.orca import OrcaSimulation, OrcaSimulationInput
+from web_conexs_api.models.orca import (
+    OrcaBasisSet,
+    OrcaFunctional,
+    OrcaSimulation,
+    OrcaSimulationInput,
+)
 from web_conexs_api.models.persons import Person
 from web_conexs_api.models.simulations import (
     Simulation,
@@ -66,10 +71,10 @@ def create_sim(person_id: int, structure_id: int, working_dir: str):
     simulation = Simulation.model_validate(simulation_model)
 
     orca_input = OrcaSimulationInput(
-        basis_set="test",
+        basis_set=OrcaBasisSet.def2_SV_P,
         calculation_type="xas",
         charge=0,
-        functional="test",
+        functional=OrcaFunctional.BLYP,
         multiplicity=1,
         simulation=simulation,
     )

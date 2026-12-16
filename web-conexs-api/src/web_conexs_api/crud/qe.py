@@ -22,7 +22,9 @@ def submit_qe_simulation(
 ) -> QESimulation:
     person = get_or_create_person(session, user_id)
 
-    simulation = create_simulation_model(person.id, 3, qe_input.chemical_structure_id)
+    simulation = create_simulation_model(
+        person.id, 3, qe_input.chemical_structure_id, session
+    )
 
     qe = QESimulation.model_validate(qe_input)
     qe.simulation = simulation

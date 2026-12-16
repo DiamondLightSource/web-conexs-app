@@ -24,7 +24,7 @@ def submit_fdmnes_simulation(
     person = get_or_create_person(session, user_id)
 
     simulation = create_simulation_model(
-        person.id, 2, fdmnes_input.chemical_structure_id
+        person.id, 2, fdmnes_input.chemical_structure_id, session
     )
 
     fdmnes = FdmnesSimulation.model_validate(fdmnes_input)

@@ -34,9 +34,22 @@ class OrcaSolvent(enum.Enum):
     Toluene = "Toluene"
 
 
+class OrcaFunctional(enum.Enum):
+    BP86 = "BP86"
+    BLYP = "BLYP"
+    B3LYP_RIJCOSX = "B3LYP RIJCOSX"
+
+
+class OrcaBasisSet(enum.Enum):
+    def2_SVP = "def2-SVP"
+    def2_SV_P = "def2-SV(P)"
+    def2_TZVP = "def2-TZVP"
+    x2c_TZVPall = "x2c-TZVPall"
+
+
 class OrcaSimulationInput(SQLModel):
-    functional: str
-    basis_set: str
+    functional: OrcaFunctional
+    basis_set: OrcaBasisSet
     charge: int
     multiplicity: int
     calculation_type: OrcaCalculation

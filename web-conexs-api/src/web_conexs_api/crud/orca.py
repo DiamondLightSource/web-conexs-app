@@ -46,7 +46,9 @@ def submit_orca_simulation(
             status_code=403, detail="User has not accepted the Orca EULA"
         )
 
-    simulation = create_simulation_model(person.id, 1, orca_input.chemical_structure_id)
+    simulation = create_simulation_model(
+        person.id, 1, orca_input.chemical_structure_id, session
+    )
 
     orca = OrcaSimulation.model_validate(orca_input)
     orca.simulation = simulation
