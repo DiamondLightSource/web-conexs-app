@@ -97,8 +97,8 @@ def transfer_results(simulation_type_id, result_dir, storage_dir):
                 shutil.copyfile(srcname, dstname)
 
         return True
-    except Exception as e:
-        logger.exception("Could not transfer files", e)
+    except Exception:
+        logger.exception("Could not transfer files")
         return False
 
 
