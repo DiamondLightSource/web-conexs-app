@@ -69,7 +69,6 @@ async def get_current_user(
             auth.credentials,
             signing_key.key,
             algorithms=algs,
-            verify=True,
             issuer=issuer,
             options={"verify_aud": False},
         )
