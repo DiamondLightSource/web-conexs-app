@@ -3,7 +3,8 @@ import os
 import uuid
 from pathlib import Path
 
-from web_conexs_api.models.models import OrcaCalculation, Simulation
+from web_conexs_api.models.orca import OrcaCalculation
+from web_conexs_api.models.simulations import Simulation
 
 from .crud import get_orca_jobfile_with_technique
 from .filetransfer import copy_multiple_files, transfer_inputs

@@ -5,7 +5,7 @@ from fastapi.responses import PlainTextResponse
 from sqlmodel import Session
 
 from ..auth import get_current_user
-from ..crud import (
+from ..crud.orca import (
     get_orca_cube_file,
     get_orca_cube_info,
     get_orca_jobfile,
@@ -17,7 +17,7 @@ from ..crud import (
     submit_orca_simulation,
 )
 from ..database import get_session
-from ..models.models import (
+from ..models.orca import (
     OrcaCoreOrbitalInfo,
     OrcaCubeInfo,
     OrcaSimulation,

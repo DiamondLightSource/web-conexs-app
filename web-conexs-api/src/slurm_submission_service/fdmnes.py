@@ -3,7 +3,7 @@ import os
 import uuid
 from pathlib import Path
 
-from web_conexs_api.models.models import Simulation
+from web_conexs_api.models.simulations import Simulation
 
 from .crud import get_fdmnes_jobfile
 from .filetransfer import transfer_inputs

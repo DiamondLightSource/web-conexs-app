@@ -1,17 +1,18 @@
+import os
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlmodel import Session
 
 from ..auth import get_current_user
-from ..crud import (
+from ..crud.structures import (
     get_structure,
     get_structures,
     upload_structure,
 )
 from ..database import get_session
 from ..jobfilebuilders import cif_string_to_crystal, cif_string_to_molecule
-from ..models.models import (
+from ..models.structures import (
     CrystalStructure,
     CrystalStructureInput,
     MolecularStructure,
@@ -19,6 +20,15 @@ from ..models.models import (
     StructureType,
     StructureWithMetadata,
 )
+
+# Limit the number of sites to prevent resource/database issues
+# due to accidental very large structure submissions
+MAX_SITES = os.environ.get("CONEXS_MAX_SITES", "500")
+
+
+def max_sites():
+    return int(MAX_SITES)
+
 
 router = APIRouter()
 
@@ -39,6 +49,10 @@ def upload_structures_endpoint(
     session: Session = Depends(get_session),
     user_id: str = Depends(get_current_user),
 ) -> MolecularStructure | CrystalStructure:
+
+    if len(structure.sites) > max_sites():
+        raise HTTPException(status_code=422, detail="Structure too large")
+
     return upload_structure(structure, session, user_id)
 
 

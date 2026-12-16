@@ -2,11 +2,7 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import FileResponse
 
 from ..auth import get_current_user
-from ..crud import (
-    get_tmp_dir,
-    get_user_folder,
-    write_archive,
-)
+from ..crud.simulations import get_tmp_dir, get_user_folder, write_archive
 
 router = APIRouter()
 

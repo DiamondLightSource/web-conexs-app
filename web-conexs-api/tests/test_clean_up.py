@@ -8,7 +8,7 @@ from sqlmodel.pool import StaticPool
 
 from data_clean_up.clean_up_storage import clean_up
 from utils import build_test_database
-from web_conexs_api.models.models import (
+from web_conexs_api.models.simulations import (
     Simulation,
     SimulationStatus,
 )

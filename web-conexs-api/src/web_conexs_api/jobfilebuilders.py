@@ -10,19 +10,18 @@ from pymatgen.analysis.local_env import JmolNN
 from pymatgen.core import Lattice, Structure
 from pymatgen.io.cif import CifParser
 
-from .models.models import (
+from web_conexs_api.models.fdmnes import FdmnesSimulation
+from web_conexs_api.models.orca import OrcaCalculation, OrcaSimulation
+from web_conexs_api.models.qe import ConductivityType, QESimulation
+from web_conexs_api.models.structures import (
     ChemicalSite,
     ChemicalStructure,
-    ConductivityType,
     CrystalStructure,
     CrystalStructureInput,
-    FdmnesSimulation,
     LatticeBase,
     MolecularStructure,
-    OrcaCalculation,
-    OrcaSimulation,
-    QESimulation,
 )
+
 from .periodictable import elements, periodic_table_by_z
 
 logger = logging.getLogger(__name__)

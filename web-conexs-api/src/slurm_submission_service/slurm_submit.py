@@ -9,7 +9,7 @@ from pprint import pformat
 import requests
 from sqlmodel import Session
 
-from web_conexs_api.models.models import Simulation, SimulationStatus
+from web_conexs_api.models.simulations import Simulation, SimulationStatus
 
 from .crud import (
     get_active_simulations,
