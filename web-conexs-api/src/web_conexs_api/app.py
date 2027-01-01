@@ -15,6 +15,12 @@ from .routers import (
 
 app = FastAPI()
 
+
+@app.get("/healthz")
+def healthz():
+    return {"status": "ok"}
+
+
 app.include_router(orca.router, prefix="/api/orca")
 app.include_router(fdmnes.router, prefix="/api/fdmnes")
 app.include_router(qe.router, prefix="/api/qe")
